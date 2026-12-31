@@ -36,7 +36,7 @@
 \begin{document}
 
 \begin{abstract}
-The Neumann surplus of an eigenfunction of a quantum graph is the number of its interior critical points minus its position in the spectrum. Alon and Band conjectured that its standardised distribution tends to the normal law along every sequence of graphs with rationally independent edge lengths whose first Betti number plus number of leaves tends to infinity. We study connected loopless graphs without vertices of degree two which are made of a bounded number of hubs, of sites (edges between two hubs, or centres joined by single edges to at least two hubs) and of trees hung at hubs and centres. For rationally independent edge lengths, and as the number of sites grows, we prove that the standardised surplus is asymptotically Gaussian if and only if the number of centres is negligible against the number of sites plus the number of leaves. Along sequences on which the proportion of centres stays positive, the limit points are variance mixtures of centred normal laws with a nonconstant variance. In particular the complete bipartite graphs $K_{3,n}$ disprove the conjecture.
+The Neumann surplus of an eigenfunction of a quantum graph is the number of its interior critical points minus its position in the spectrum. Alon and Band conjectured that its standardised distribution tends to the normal law along every sequence of graphs with rationally independent edge lengths whose first Betti number plus number of leaves tends to infinity. We study connected loopless graphs without vertices of degree two which are made of a bounded number of hubs, of sites (edges between two hubs, or centres joined by single edges to at least two hubs) and of trees hung at hubs and centres. For rationally independent edge lengths, and as the number of sites grows, we prove that the standardised surplus is asymptotically Gaussian if and only if the number of centres is negligible against the number of sites plus the number of leaves. Along sequences on which the number of centres is at least a fixed fraction of the number of sites plus the number of leaves, the limit points are variance mixtures of centred normal laws with a nonconstant variance. In particular the complete bipartite graphs $K_{3,n}$ disprove the conjecture.
 \end{abstract}
 
 \maketitle
@@ -411,7 +411,7 @@ where the column of $\mathsf G$ for a port $p\in H$ is the unit vector $e_p$ and
 \begin{equation}\label{eq:sys}
 D_\bullet\hat x=Fj,\qquad B=\bar{\mathsf A}+F^{\mathsf T}D_\bullet^{-1}F,
 \end{equation}
-and in the core edge case $j$ is the unit vector with $j^{\mathsf T}Q(B)j=0$ and label $\sigma$. By \eqref{eq:EFA}, $\mathsf E/n\to0$ and $F\to0$ in probability, and $\mathsf A$ is tight. Moreover $\Delta(\bar{\mathsf A})$ is bounded away from $0$ in probability: if a port lies in $H$ then $\bar{\mathsf A}$ has a zero row and $\Delta\ge1$, and if neither does, use Lemma~\ref{lem:gap}.
+and in the core edge case $j$ is the unit vector with $j^{\mathsf T}Q(B)j=0$, label $\sigma$ and first nonzero coordinate positive (the other such vector is $-j$, and the scores are even in $x$, so this choice does not affect $D$). By \eqref{eq:EFA}, $\mathsf E/n\to0$ and $F\to0$ in probability, and $\mathsf A$ is tight. Moreover $\Delta(\bar{\mathsf A})$ is bounded away from $0$ in probability: if a port lies in $H$ then $\bar{\mathsf A}$ has a zero row and $\Delta\ge1$, and if neither does, use Lemma~\ref{lem:gap}.
 
 \subsection{The limit of \texorpdfstring{$S$}{S}}
 For a block $b$ let $\mathcal S_b$ be the linear span of $\Sym(A)$ over positive centre sets $A$ in $b$, of $v_\pm v_\pm^{\mathsf T}$ over positive pairs, and of $e_re_r^{\mathsf T}$ for $r\in b$ with $\lambda_r>0$.
@@ -496,7 +496,7 @@ Put $Z=D_\bullet^{-1}F$, $Z'=D_\bullet'^{-1}F$. From \eqref{eq:sys}, $B'-B=-Z'^{
 \[
 j^{\mathsf T}Q(B')j=((B'-B)j)^{\mathsf T}J\,(B'j+Bj)=O(\|F\|\,|\hat x_i|).
 \]
-Now $B,B'\to\bar{\mathsf A}_\infty$ and $\Delta(\bar{\mathsf A}_\infty)>0$. So $Q(B')$ is indefinite with determinant bounded away from $0$, its two isotropic lines stay apart, and $j$ is within a constant times $|j^{\mathsf T}Q(B')j|$ of one of them. Since $|j_\perp^{\mathsf T}Q(B)j|=\Delta(B)^{1/2}$ is bounded below, that line has the label $\sigma$. Therefore $|j'-j|=O(\|F\|\,|\hat x_i|)$; in the branch case $j'=j$. Subtracting the two equations \eqref{eq:sys},
+Now $B,B'\to\bar{\mathsf A}_\infty$ and $\Delta(\bar{\mathsf A}_\infty)>0$. So $Q(B')$ is indefinite with determinant bounded away from $0$, its two isotropic lines stay apart, and $j$ is within a constant times $|j^{\mathsf T}Q(B')j|$ of one of them. Since $|j_\perp^{\mathsf T}Q(B)j|=\Delta(B)^{1/2}$ is bounded below, that line has the label $\sigma$. Therefore $|j'-j|=O(\|F\|\,|\hat x_i|)$ after $j'$, $\hat x'$ and $Y'$ are replaced by their negatives if necessary, which changes none of the even functions $f_b$ used below; in the branch case $j'=j$. Subtracting the two equations \eqref{eq:sys},
 \[
 D'_\bullet(\hat x'-\hat x)=F(j'-j)-(S'-S)\hat x .
 \]
@@ -525,7 +525,9 @@ By Lemma~\ref{lem:sec}, $\E D=0$ and the law of $D$ is the mixture over sections
 \[
 \E D^4\ge 3(\E D^2)^2+cn^2 .
 \]
-Since $\E D^2\le Cn$, this is the fourth moment bound of the theorem. As the fourth powers are uniformly integrable, \eqref{eq:gauss} fails along every subsequence. \qed
+Since $\E D^2\le Cn$, this is the fourth moment bound of the theorem. As the fourth powers are uniformly integrable, \eqref{eq:gauss} fails along every subsequence.
+
+It remains to describe the limit points, as stated in the abstract. Let $\mathcal K$ be the set of laws of $\sqrt{V}\,\mathsf Z$, where $V\ge0$ is independent of the standard normal variable $\mathsf Z$. It is convex, invariant under scaling and closed under weak convergence. The laws of $D/\sqrt n$ in the sections are tight by the moment bound of Proposition~\ref{prop:limit}, and by the same proposition, applied to arbitrary sequences of sections, all their limit points lie in $\mathcal K$. So the bounded Lipschitz distance from the law in the section $e_0$ to $\mathcal K$ tends to $0$ uniformly in $e_0$. This distance is a convex function of the law, hence the same holds for the mixture over sections. Since $\E D^2/n$ is bounded above and away from $0$, every limit point of the law of $(\omega-\E\omega)/\sqrt{\Var\omega}=D/\sqrt{\E D^2}$ is therefore the law of some $\sqrt V\,\mathsf Z$. By uniform integrability its second moment is $1$ and its fourth moment is at least $3+\varepsilon$, that is, $\E V=1$ and $3\E V^2\ge3+\varepsilon$. So $V$ is not constant. \qed
 
 \section{Open problems}
 
