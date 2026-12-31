@@ -1,0 +1,646 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[Neumann surplus with boundedly many hubs]{When is the Neumann surplus asymptotically Gaussian? Quantum graphs with boundedly many hubs}
+
+\author{Yitzchak Shmalo}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{31 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The Neumann surplus of an eigenfunction of a quantum graph is the number of its interior critical points minus its position in the spectrum. Alon and Band conjectured that its standardised distribution tends to the normal law along every sequence of graphs with rationally independent edge lengths whose first Betti number plus number of leaves tends to infinity. We study connected loopless graphs without vertices of degree two which are made of a bounded number of hubs, of sites (edges between two hubs, or centres joined by single edges to at least two hubs) and of trees hung at hubs and centres. For rationally independent edge lengths, and as the number of sites grows, we prove that the standardised surplus is asymptotically Gaussian if and only if the number of centres is negligible against the number of sites plus the number of leaves. Along sequences on which the proportion of centres stays positive, the limit points are variance mixtures of centred normal laws with a nonconstant variance. In particular the complete bipartite graphs $K_{3,n}$ disprove the conjecture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite connected metric graph with the standard Laplacian, that is, $-d^2/ds^2$ on each edge with continuity and vanishing sum of outgoing derivatives at every vertex \cite{BK13}. An eigenfunction is \emph{generic} if its eigenvalue is simple, it vanishes at no vertex and no derivative vanishes at a vertex of degree at least two \cite{Alo24,AB21}. For the generic eigenfunction $f_m$ at position $m$ of the spectrum, counted from $0$, let $\mu_m$ be the number of points inside edges where $f_m'=0$. The \emph{Neumann surplus} is $\omega=\mu_m-m$. Its statistics over the generic eigenfunctions, taken with natural density, define a random variable. If $G$ has first Betti number $\beta$ and $\ell$ leaves and the edge lengths are rationally independent, then $1-\beta-\ell\le\omega\le 2\beta-1$, and the law of $\omega$ is symmetric about $(\beta-\ell)/2$ \cite[Theorem~2.2]{AB21}.
+
+Alon and Band conjectured \cite[Conjecture~8.1]{AB21} that for every sequence of graphs with rationally independent lengths and $\beta+\ell\to\infty$,
+\begin{equation}\label{eq:gauss}
+\frac{\omega-\E\omega}{\sqrt{\Var\omega}}\ \longrightarrow\ N(0,1)\quad\text{in distribution.}
+\end{equation}
+They proved that the surplus of a tree with all degrees $1$ or $3$ is binomial \cite[Theorem~2.6]{AB21}, which gives \eqref{eq:gauss} for that family, and reported numerical support in other cases; see also \cite{Alo20}. The companion conjecture for the nodal surplus, the excess number of zeros, is \cite[Conjecture~3.1]{ABB24}. It has since been disproved, by Holden \cite{Hol26} and in \cite{Shm26}. Holden obtained a non-Gaussian variance mixture for graphs with two hubs, from a stable limit at the hubs and Gaussian fluctuations evaluated at a random point. In \cite{Shm26} the nodal surplus of $K_{m,n}$, $m\ge3$, was shown to converge to a variance mixture of normal laws with a nonconstant variance. For complete bipartite graphs the present argument follows the scheme of \cite{Shm26}. Taken from there are two completions of one phase \cite[Lemma~2]{Shm26}, the response matrix of a star, the stable limit and nondegeneracy argument for the hub matrix \cite[Lemma~3]{Shm26}, and asymptotic independence of the hub matrix and the site counts as in \cite[Lemma~4]{Shm26}. New here are the treatment of the Neumann count, whose contribution at a centre involves the signs of derivatives and has a different second moment (Proposition~\ref{prop:F}), the extension to hub graphs, with trees and with centres which see only some of the hubs, and the criterion \eqref{eq:crit} in both directions. We are not aware of an earlier disproof of \cite[Conjecture~8.1]{AB21}.
+
+\begin{definition}\label{def:hub}
+A \emph{hub graph} is a finite connected metric graph without loops and without vertices of degree two, together with a set $H_0$ of vertices, the \emph{hubs}, of the following form. It has a \emph{core}, whose vertices are the hubs and further vertices called \emph{centres}; every core edge joins two different hubs (a \emph{direct edge}, parallel copies allowed) or a centre and a hub; each centre is joined to at least two hubs, by one edge to each. All other vertices and edges form \emph{branches}: a branch is a tree attached to a hub or centre by a single edge, its \emph{bridge}. Hubs and centres have degree at least three in $G$. A \emph{site} is a centre (with its edges and branches) or a direct edge.
+\end{definition}
+
+We write $h=|H_0|$, and $a$ for the number of centres, $n$ for the number of sites, $b$ for the number of branches and $\ell$ for the number of leaves. Thus $a\le n$ and $b\le\ell$.
+
+\begin{theorem}\label{thm:main}
+Fix $h_0$. Consider hub graphs with at most $h_0$ hubs and rationally independent edge lengths, along a sequence with $n\to\infty$. Then \eqref{eq:gauss} holds if and only if
+\begin{equation}\label{eq:crit}
+\frac{a}{n+\ell}\longrightarrow0 .
+\end{equation}
+Moreover $\Var\omega$ is of order $n+\ell$, and if $a/(n+\ell)\ge\delta>0$ along the sequence then $\E[(\omega-\E\omega)^4]/(\Var\omega)^2\ge 3+\varepsilon$ for all large graphs in it, with some $\varepsilon>0$.
+\end{theorem}
+
+No assumption is made on the size or shape of the branches, on how the centres choose their hubs, or on the edge lengths beyond rational independence.
+
+\begin{corollary}\label{cor:false}
+Conjecture~8.1 of \cite{AB21} is false: for every $h\ge3$ the surplus of the complete bipartite graphs $K_{h,n}$, with rationally independent lengths, does not satisfy \eqref{eq:gauss} as $n\to\infty$, although $\beta=(h-1)(n-1)\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Here $H_0$ is the side of size $h$, $a=n$ and $\ell=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:core}
+Let $G$ run through simple connected graphs without vertices of degree two, with rationally independent lengths, such that the $2$-core of $G$ has a vertex cover of bounded size and the number $N$ of vertices of the $2$-core tends to infinity. Then \eqref{eq:gauss} holds if and only if $\ell/N\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Take the cover as $H_0$. A core vertex outside the cover has its core neighbours in the cover, at least two of them, so it is a centre; boundedly many core edges join two cover vertices. Vertices of $G$ outside the $2$-core lie on trees, and a cover vertex of degree at least three in $G$ is a hub of Definition~\ref{def:hub}. Hence $a=N-O(1)$ and $n=a+O(1)$, and $a/(n+\ell)\to0$ means $\ell/N\to\infty$.
+\end{proof}
+
+The proof rests on an exact decomposition. With $x$ the values of the eigenfunction at the hubs,
+\[
+2\omega-(\beta-\ell)=\sum_{\text{sites }i}B_i(x)+\bigl(\text{a sum of independent signs from the branches}\bigr)+O(1),
+\]
+where $B_i$ depends only on the phases of the core edges of the site $i$ and on the sum of the inputs from its branches (Proposition~\ref{prop:dec}). After division by $\sqrt n$, and when $\ell=O(n)$, the limit is $\sqrt{\mathsf W}$ times a standard normal variable, where $\mathsf W$ is a function of the limiting direction of $x$ which is constant exactly when a vanishing proportion of the sites are centres.
+
+\subsection*{Outline}
+Section~\ref{sec:sec} writes $2\omega-(\beta-\ell)$ as the signature of the vertex matrix plus a sum over edges, and describes the eigenfunctions by phases in which all edges but one are independent and uniform. Section~\ref{sec:trees} eliminates branches and centres, which turns this quantity into a sum of site scores, depending on the eigenfunction only through its values at the hubs, and of independent signs. Section~\ref{sec:tools} contains the estimates. The main one is that the quadratic forms of the response matrix of any part of the graph have exact Cauchy laws, by a mean value property; Aizenman and Warzel discuss the appearance of the Cauchy law in related spectral problems \cite{AW15}. Sections~\ref{sec:mat} and~\ref{sec:star} treat the normalised hub matrix and the second moment of a centre's score as a function of the hub values. The theorem is proved in Sections~\ref{sec:leaf}--\ref{sec:end}. When the centres are not negligible the limiting variance depends on the direction of the hub values, and an exchange of one block of the hub matrix for an independent copy shows that this dependence does not average out.
+
+\section{Eigenfunctions, phases and sections}\label{sec:sec}
+
+Let $V$, $E$ be the vertex and edge sets and $L_e$ the lengths. For phases $t=(t_e)\in\T^E$, $\T=\R/2\pi\mathbb Z$, put $c_e=\cot t_e$, $u_e=\csc t_e$, and let $M(t)$ be the symmetric $V\times V$ matrix which is the sum over edges $e=vw$ of the blocks $\bigl(\begin{smallmatrix}c_e&-u_e\\-u_e&c_e\end{smallmatrix}\bigr)$ on $(v,w)$. If $\sin kL_e\ne0$ for all $e$, then $k^2$ is an eigenvalue if and only if $\det M(t)=0$ with $t_e=kL_e$, the kernel vectors $z$ being the vertex values of the eigenfunctions, and the derivative at $v$ into the edge $e=vw$ is $k(u_ez_w-c_ez_v)$ \cite{BK13}. For $e=vw$ and values $z$ put
+\[
+\tau_e=-\sgn(u_ez_vz_w)+\sgn\bigl(z_v(u_ez_w-c_ez_v)\bigr)+\sgn\bigl(z_w(u_ez_v-c_ez_w)\bigr),\qquad \sgn 0=0 .
+\]
+At a leaf the corresponding derivative vanishes, so that term of $\tau_e$ is $0$. We write $\sign$ for the signature of a symmetric matrix, the number of its positive eigenvalues minus the number of negative ones.
+
+\begin{lemma}\label{lem:D}
+Let $G$ have no loops and no vertices of degree two, and let $f$ be a generic eigenfunction with $k>0$ and $\sin kL_e\ne0$ for all $e$. Then
+\begin{equation}\label{eq:D}
+D:=2\omega-(\beta-\ell)=\sign M(kL)+\sum_{e\in E}\tau_e .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The form $\int_G(|g'|^2-k^2|g|^2)$ on $H^1(G)$ splits orthogonally into functions vanishing at all vertices and solutions of $-g''=k^2g$ on the edges with prescribed vertex values $z$. On the first space its index is $\sum_e\lfloor kL_e/\pi\rfloor$, on the second it is $kz^{\mathsf T}Mz$. Hence, $f$ being at position $m$, $m=\sum_e\lfloor kL_e/\pi\rfloor+n_-(M)$, where $n_-$ counts negative eigenvalues \cite{Fri91,BK13}.
+
+On an edge $e=vw$ the number of zeros of $f$ is $\lfloor kL_e/\pi\rfloor+\mathbf 1[u_ez_vz_w<0]$, by parity. To compare with the number of critical points write $f(s)=A\cos\theta$, $\theta=ks-\varphi$. The multiples of $\pi$ (critical points) and the odd multiples of $\pi/2$ (zeros) alternate, and $\sgn\sin2\theta=-\sgn(ff')$. Counting both sets in the open interval gives
+\[
+\#\{\text{critical}\}-\#\{\text{zeros}\}=\tfrac12\sum_{\text{ends }x\text{ of }e}\sgn(z_x d_x)-\tfrac12\#\{\text{ends of }e\text{ which are leaves}\},
+\]
+where $d_x$ is the derivative at $x$ into the edge. Summing over edges,
+\[
+\omega=\mu_m-m=\sum_e\frac{1-\sgn(u_ez_vz_w)}{2}-n_-(M)+\frac12\sum_{e}\sum_{x}\sgn(z_xd_x)-\frac{\ell}{2}.
+\]
+Since $|E|-\beta=|V|-1$ and $M$ has rank $|V|-1$, we have $|E|-\beta-2n_-(M)=\sign M$, which gives \eqref{eq:D}.
+\end{proof}
+
+Fix an edge $e_0=pq$, let $N$ be the matrix of $G-e_0$ (same vertices), and let $t'=(t_e)_{e\ne e_0}$. Put $B=(N^{-1})_{\{p,q\}}$, $J=\operatorname{diag}(1,-1)$, $Q(B)=BJB+J$. For $B=\bigl(\begin{smallmatrix}a&\zeta\\\zeta&b\end{smallmatrix}\bigr)$ one checks
+\begin{equation}\label{eq:Delta}
+-\det Q(B)=(1+ab-\zeta^2)^2+(a-b)^2=:\Delta(B).
+\end{equation}
+If $z$ is a kernel vector of $M(t)$ then $Nz$ vanishes off $\{p,q\}$, its values $j=(j_p,j_q)$ there satisfy $(z_p,z_q)=Bj$, and $j=-M_{e_0}(z_p,z_q)$, where $M_{e_0}$ is the block of $e_0$. Since $c^2-u^2=-1$, the latter says, with $\alpha=c_{e_0}+u_{e_0}=\cot(t_{e_0}/2)$,
+\begin{equation}\label{eq:match}
+z_p+z_q=\alpha\,(j_p+j_q),\qquad z_p-z_q=-\alpha^{-1}(j_p-j_q).
+\end{equation}
+Multiplying, $z_p^2+j_p^2=z_q^2+j_q^2$, that is, $j^{\mathsf T}Q(B)j=0$. Conversely let $j^{\mathsf T}Q(B)j=0$, $j\ne0$, and suppose $(1,\pm1)B(1,\pm1)^{\mathsf T}\ne0$. Then \eqref{eq:match}, with $(z_p,z_q)=Bj$, holds for exactly one $\alpha\in\R\setminus\{0\}$, hence for one $t_{e_0}$ with $\sin t_{e_0}\ne0$. When $\Delta(B)>0$ the form $Q(B)$ has two isotropic lines, distinguished by the label $\sigma=\sgn(j_\perp^{\mathsf T}Q(B)j)$, $j_\perp$ being $j$ turned by a right angle.
+
+\begin{lemma}\label{lem:sec}
+Let $G$ be as in Lemma~\ref{lem:D} with rationally independent lengths, $|G|=\sum_eL_e$. Then the law of $D$ over the generic eigenfunctions is the mixture, with weights $L_{e_0}/|G|$ over $e_0\in E$, of the laws of $D(t)$, where $t'$ is uniform on $\T^{E\setminus e_0}$ and $t_{e_0}$ is one of exactly two solutions of $\det M(t)=0$, each taken with probability $1/2$. If $e_0$ does not end in a leaf, the two solutions are those given by \eqref{eq:match} on the two isotropic lines. Moreover $D$ and $-D$ have the same law, so $\E\omega=(\beta-\ell)/2$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~4.7]{ABB24}, going back to \cite{BG00}, the points $kL\bmod 2\pi$ are equidistributed for a measure $\mu_L$ on the secular set $\Sigma$, the set of phases at which the equation has a nontrivial solution. By \cite[(4.3), (4.5)]{ABB24}, $\mu_L=\sum_{e_0}(L_{e_0}/|G|)\mu_{e_0}$, where the probability measure $\mu_{e_0}$ gives to all points of $\Sigma$ above $t'$ the same multiple of $dt'$. Without loops, non-generic eigenfunctions have density zero \cite[Theorem~1.6]{AB21}, \cite{Alo24}, and by \cite[Lemma~6.7]{ABB24} the image of $\mu_{e_0}$ on generic points under $t\mapsto t'$ is uniform. So it suffices to show that for a.e.\ $t'$ there are exactly two points of $\Sigma$ above $t'$.
+
+If $e_0=pq$ does not end in a leaf, then $p$ and $q$ have degree at least $2$ in $G-e_0$. We use two lemmas of Section~\ref{sec:tools} whose proofs do not depend on the present one. By Lemma~\ref{lem:gap}, applied to $G-e_0$ with no retained vertex, $\Delta(B)>0$ a.e., and by Lemma~\ref{lem:cauchy} the numbers $(1,\pm1)B(1,\pm1)^{\mathsf T}$ are a.e.\ nonzero. So each of the two isotropic lines gives one point, the two points are distinct because $Q(B)\ne0$, and a kernel vector at any point above $t'$ lies on one of these lines. No point above $t'$ has $\sin t_{e_0}=0$: there the end values and end currents of a solution satisfy $z_q=sz_p$ and $j_q=-sj_p$ with $s=\cos t_{e_0}$, so $j_p\,(1,-s)B(1,-s)^{\mathsf T}=z_p-sz_q=0$, hence $j=0$ and the solution vanishes. If $q$ is a leaf, elimination of $q$ adds $-\tan t_{e_0}$ to the diagonal at $p$, and $\det M=0$ reads $\tan t_{e_0}=h$, with $h$ the Schur complement at $p$ of the matrix of $G-q$; there are two solutions.
+
+The substitution $t\mapsto-t$ changes $M$ to $-M$, keeps the kernel, preserves $\mu_{e_0}$ and changes the sign of \eqref{eq:D}.
+\end{proof}
+
+From now on a \emph{section} $e_0$ means the probability space of Lemma~\ref{lem:sec} for that edge. All statements about signs hold a.e.
+
+For $G=K_{m,n}$ the sampling statement of Lemma~\ref{lem:sec} is \cite[Lemma~2]{Shm26}; the proof above does not use the symmetry of the graph.
+
+\section{Trees and sites}\label{sec:trees}
+
+Let $G$ be a hub graph and $e_0$ a section. If $e_0$ lies in a branch or is its bridge, call the branch $\gamma_0$ and its attaching vertex $v_0$. The site $i_0$ is the one containing $e_0$ or $\gamma_0$, if there is one (there is none if $v_0$ is a hub).
+
+A \emph{tree vertex} is a vertex of a branch other than the attaching vertex. Orient all branches other than $\gamma_0$ towards the core and $\gamma_0$ towards $e_0$. A tree vertex $w$ which is not an end of $e_0$ has one edge $f_w$ pointing ahead and $\deg w-1$ neighbours behind. Define recursively its \emph{input sum} $h_w=\sum R_x$ over the neighbours $x$ behind, and its \emph{output}
+\[
+R_w=\cot(t_{f_w}+\eta_w),\qquad \cot\eta_w=h_w ,
+\]
+with $h_w=0$, $\eta_w=\pi/2$ at a leaf. If $e_0$ lies beyond the bridge, $v_0$ also has an output $R_{v_0}$ along the path to $e_0$, given by the same formula with $h_{v_0}$ the Schur complement at $v_0$ of the matrix of $G-\gamma_0$. For an end $w\ne v_0$ of $e_0$ the input sum is defined in the same way and there is no output. So every tree vertex has exactly $\deg w-1$ inputs, in every section. Put
+\[
+U_w=\sgn h_w-\sum_{\text{inputs}}\sgn R_x .
+\]
+For a branch $\gamma\ne\gamma_0$ let $R_\gamma$ be the output of the tree vertex on its bridge. Because each output involves a fresh uniform phase, \emph{the outputs $R_w$, including $R_{v_0}$, are independent standard Cauchy variables, independent of the core phases}. In particular the $U_w$ are independent.
+
+For a centre $z$ with core edges to the hubs in $A\subset H_0$, inputs $R_\gamma$ from its branches $\gamma\ne\gamma_0$, and a vector $x\in\R^{H_0}$ of hub values, put
+\begin{equation}\label{eq:B}
+C=\sum_{r\in A}c_r+\sum_\gamma R_\gamma,\qquad y=\frac{\sum_{r\in A}u_rx_r}{C},\qquad B_z(x)=\sgn C+\sum_{r\in A}\tau_r(x_r,y),
+\end{equation}
+where $\tau_r(x_r,y)$ is $\tau_e$ for the edge $e=rz$ with end values $x_r$, $y$. For a direct edge $B_e(x)=\tau_e$ with the values of $x$ at its ends. These are functions of the data of one site, defined for every $x$.
+
+\begin{proposition}\label{prop:dec}
+In the section $e_0$, with $x$ the hub values of the eigenfunction,
+\begin{equation}\label{eq:dec}
+D=\sum_{i\ne i_0}B_i(x)-\sum_{\gamma\ne\gamma_0}\sgn R_\gamma+\sum_{w}U_w+\mathcal E,\qquad|\mathcal E|\le 4h+1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The signature is additive under Schur complementation: eliminating a vertex adds the sign of its pivot.
+
+Consider first a tree vertex $w$ with an output, eliminated after the vertices behind it. Its pivot is $c+h_w$, $c=\cot t_{f_w}$, and the next vertex $x$ along $f_w$ receives on its diagonal $c-u^2/(c+h_w)=(ch_w-1)/(c+h_w)=R_w$. The eigenfunction satisfies $z_w=uz_x/(c+h_w)$, and inserting this in $\tau_{f_w}$ gives $\tau_{f_w}=-\sgn(c+h_w)+\sgn h_w-\sgn R_w$. So pivot sign plus $\tau_{f_w}$ equals $\sgn h_w-\sgn R_w$.
+
+Suppose $e_0$ is a core edge. Eliminate all branches, then the centres, whose pivots are the numbers $C$ of \eqref{eq:B} (for $i_0$, with all its core edges). This leaves a matrix on the hubs, of signature at most $h$ in absolute value. Every centre $z$ has $\sum_{r}u_rx_r/C=z_z$, its value. By \eqref{eq:D}, $D$ is the sum of $\sgn h_w-\sgn R_w$ over tree vertices, of $\sgn C+\sum_r\tau_r$ over centres, of $\tau_e$ over direct edges, and of the signature of the hub matrix. Each output is an input of one vertex, so the first sum is $\sum_wU_w-\sum_\gamma\sgn R_\gamma$. The term of $i_0$ is at most $3h+1$ in absolute value, which gives \eqref{eq:dec}.
+
+Suppose $e_0$ belongs to $\gamma_0$ and write $e_0=pq$ with $p$ nearer to $v_0$. Let $v_0=p_0,p_1,\dots,p_m=p$ be the path. Eliminate everything except $p_1,\dots,p_m,q$, with $v_0$ last. The signatures from the part $G-\gamma_0$ add up to $\sign M_{G-\gamma_0}-\sgn h_{v_0}$ before $v_0$ is removed. If $m\ge1$, then $v_0$, $p_1,\dots,p_{m-1}$ each contribute as a tree vertex with an output, and the last two vertices carry the matrix $\bigl(\begin{smallmatrix}c+h_p&-u\\-u&c+h_q\end{smallmatrix}\bigr)$, $c=c_{e_0}$, of rank one. Its signature is $\sgn(c+h_p)$ and, as above, $\tau_{e_0}=-\sgn(c+h_p)+\sgn h_p+\sgn h_q$. Adding up, the terms outside $G-\gamma_0$ and the side trees are
+\[
+-\sgn R_{v_0}+\sum_{i=1}^{m-1}(\sgn h_{p_i}-\sgn R_{p_i})+\sgn h_{p}+\sgn h_q,
+\]
+and together with the side trees of $\gamma_0$ this is $\sum_{w\in\gamma_0}U_w$. If $m=0$ the last matrix is on $(v_0,q)$; the same computation shows that its signature and $\tau_{e_0}$ add up to $\sgn h_{v_0}+\sgn h_q$, and after subtracting $\sgn h_{v_0}$ there remains $\sgn h_q$, which with the side trees of $\gamma_0$ is again $\sum_{w\in\gamma_0}U_w$. In both cases $D=\sign M_{G-\gamma_0}+\sum_{e\notin\gamma_0}\tau_e+\sum_{w\in\gamma_0}U_w$. Now expand $\sign M_{G-\gamma_0}$ and the edge sum as in the previous paragraph. The only centre whose value is not $\sum u_rx_r/C$ is $v_0$, if it is a centre, and its term is bounded by $3h+1$.
+\end{proof}
+
+\section{Estimates}\label{sec:tools}
+
+Constants $C$ depend on $h_0$, and on further quantities where indicated.
+
+\subsection{Sums of site scores}
+
+\begin{lemma}\label{lem:sup}
+Let $P$ be a set of sites of a section, none equal to $i_0$, and $r\ge1$. Then
+\[
+\Bigl(\E\sup_{x}\Bigl|\sum_{i\in P}B_i(x)\Bigr|^r\Bigr)^{1/r}\le C_r\sqrt{|P|}.
+\]
+\end{lemma}
+
+\begin{proof}
+Changing the sign of all phases of one site changes $c,u,C$ and the inputs to their negatives, keeps $y$, and changes $B_i(x)$ to $-B_i(x)$ for all $x$. The sites being independent, $(B_i(\cdot))_{i\in P}$ has the law of $(\epsilon_iB_i(\cdot))_{i\in P}$ with independent fair signs $\epsilon_i$. Now $B_i(x)$ is $\sgn C$ (or $0$) plus at most $3h$ terms $\sgn q_{i,m}(x)$, each $q_{i,m}$ a quadratic form in $x$: for instance $\sgn(y(u_rx_r-c_ry))$ is the sign of $(u^{\mathsf T}x)(u_rx_rC-c_ru^{\mathsf T}x)$. For fixed $m$ the sets $\{i:q_{i,m}(x)>0\}$, $x\in\R^h$, come from linear functionals on a space of dimension $h^2$, so their Vapnik--Chervonenkis dimension is at most $h^2$, and likewise for $<0$. The entropy bound for such classes \cite[Theorems~2.2.4 and~2.6.4]{vdVW96} gives $\E\sup_x|\sum_i\epsilon_i\mathbf 1[q_{i,m}(x)>0]|\le C\sqrt{|P|}$ conditionally on the data, and the Kahane--Khintchine inequality \cite[Theorem~4.7]{LT91} raises the exponent from $1$ to $r$.
+\end{proof}
+
+\subsection{The independent signs}
+
+Let $j_w=\deg w-1$ be the number of inputs of a tree vertex and $\mathsf V=\sum_w\Var U_w$.
+
+\begin{lemma}\label{lem:marks}
+\textup{(i)} $\E U_w=0$, $(\sqrt{j_w}-1)^2\le\Var U_w\le(\sqrt{j_w}+1)^2$ if $j_w\ge2$, and $U_w=0$ at leaves. The sum $\sum(j_w-1)$ over non-leaf tree vertices is $\ell-b$. Hence $\mathsf V$ does not depend on the section and $c(\ell-b)\le \mathsf V\le C(\ell-b)$.
+
+\textup{(ii)} For every set $\Gamma$ of branches $\gamma\ne\gamma_0$, $\|\sum_wU_w-\sum_{\gamma\in\Gamma}\sgn R_\gamma\|_r\le C_r\sqrt{\ell}$.
+
+\textup{(iii)} If $\ell\to\infty$ and $s^2=|\Gamma|+\mathsf V\ge c\ell$, then $s^{-1}(\sum U_w-\sum_\Gamma\sgn R_\gamma)\to N(0,1)$. If $n\to\infty$, $\ell\le Cn$ and $\mathsf V/n\to v$, then $n^{-1/2}\sum U_w\to N(0,v)$.
+\end{lemma}
+
+\begin{proof}
+(i) $U_w$ is the sign of a sum of $j_w$ Cauchy variables minus the sum of their signs, of norm $1$ and $\sqrt{j_w}$ in $L^2$; its law is symmetric. For one branch $\sum(\deg w-2)$ over its tree vertices is $-1$, and leaves contribute $-1$ each. Non-leaf vertices have $j_w\ge2$.
+
+(ii) The variables $\sgn h_w$, over distinct non-leaf $w$, are independent fair signs, because the $h_w$ are sums over disjoint sets of outputs. The signs $\sgn R_x$ of inputs are independent too. So $\sum U_w-\sum_\Gamma\sgn R_\gamma$ is a difference of two sums of independent fair signs, with $O(\ell)$ terms, and Khintchine's inequality applies.
+
+(iii) Let $L=\ell$ in the first case and $L=n$ in the second. At most $2(\ell-b)/\sqrt L=O(\sqrt L)$ vertices have $j_w>\sqrt L$. Removing the term $\sgn h_w$ from those costs $O(L^{1/4})=o(\sqrt L)$ in $L^2$. What remains is a sum of independent symmetric variables: single signs, and the $U_w$ with $j_w\le\sqrt L$, for which $\E U_w^4\le Cj_w^2$. The sum of all fourth moments is $O(L^{3/2})=o(L^2)$. Lyapunov's theorem applies when the limiting variance is positive, and when it is $0$ there is nothing to prove.
+\end{proof}
+
+\subsection{Response forms are Cauchy}
+
+Let $G_*$ be a finite graph without loops, its vertices split into retained vertices $\mathsf R$, ports $\mathsf P$ and others $\mathsf I$, every vertex of $\mathsf P\cup\mathsf I$ having an edge, and let $N$ be its matrix and $d_x$ its degrees. For $v\in\R^{\mathsf R}$ and $j\in\R^{\mathsf P}$ let $z$ solve $z_{\mathsf R}=v$, $(Nz)_{\mathsf I}=0$, $(Nz)_{\mathsf P}=j$, and put $\mathsf Q(v,j)=z^{\mathsf T}Nz-2j^{\mathsf T}z_{\mathsf P}$.
+
+\begin{lemma}\label{lem:cauchy}
+For uniform independent phases, $\mathsf Q(v,j)$ has the Cauchy law with scale $\sum_{x\in\mathsf R}d_xv_x^2+\sum_{p\in\mathsf P}j_p^2/d_p$, that is, $\E e^{-is\mathsf Q}=e^{-|s|\cdot\mathrm{scale}}$.
+\end{lemma}
+
+\begin{proof}
+Write $\xi_e=e^{it_e}$. Then $c\mp u$ are $i(\xi-1)/(\xi+1)$ and $i(\xi+1)/(\xi-1)$, which have negative imaginary part for $|\xi|<1$ and equal $-i$ at $\xi=0$. So inside the polydisc each edge block has a negative definite imaginary part, $N_{\mathsf P\cup\mathsf I}$ is invertible, and $\mathsf Q$ is holomorphic. Since $\bar z^{\mathsf T}Nz=\mathsf Q+2j^{\mathsf T}\operatorname{Re}z_{\mathsf P}$, we have $\operatorname{Im}\mathsf Q=\bar z^{\mathsf T}(\operatorname{Im}N)z\le0$. Hence for $s>0$ the function $e^{-is\mathsf Q}$ is holomorphic and bounded by $1$, and its average over the torus is its value at the origin \cite[Chapter~3]{Rud69}. There $N=-i\operatorname{diag}(d_x)$, so $z_{\mathsf I}=0$, $z_p=ij_p/d_p$, and $\mathsf Q=-i(\sum d_xv_x^2+\sum j_p^2/d_p)$. For $s<0$ take conjugates.
+\end{proof}
+
+Writing $(Nz)_{\mathsf R}=\mathsf Ev+\mathsf Fj$ and $z_{\mathsf P}=\mathsf Aj-\mathsf F^{\mathsf T}v$, we have $\mathsf Q=v^{\mathsf T}\mathsf Ev+2v^{\mathsf T}\mathsf Fj-j^{\mathsf T}\mathsf Aj$. Evaluating at unit vectors and polarising, Lemma~\ref{lem:cauchy} gives, uniformly over all such graphs with $|\mathsf P|\le2$,
+\begin{equation}\label{eq:EFA}
+\mathsf E_{xy}=O_{\Prob}(d_x+d_y),\qquad \mathsf F_{xp}=O_{\Prob}\bigl(\sqrt{\max(d_x,1)}\bigr),\qquad \mathsf A=O_{\Prob}(1).
+\end{equation}
+(For the middle bound take $v=e_x/\sqrt{\max(d_x,1)}$ and $j=e_p$.)
+
+\begin{lemma}\label{lem:gap}
+Suppose $\mathsf P=\{p,q\}$ and $\max(d_p,d_q)\ge2$. Then $\Prob(\Delta(\mathsf A)<\eta^2)\le\log3/\log(1/\eta)$ for $0<\eta<1$, where $\Delta$ is as in \eqref{eq:Delta}.
+\end{lemma}
+
+\begin{proof}
+Inside the polydisc $\operatorname{Im}(j^{\mathsf T}\mathsf Aj)=-\operatorname{Im}\mathsf Q(0,j)\ge0$, so the Cayley transform $T=(\mathsf A-i)(\mathsf A+i)^{-1}$ is a holomorphic contraction. Its diagonal entry at $p$ is $r=(ab-\zeta^2+1+i(a-b))/\det(\mathsf A+i)$, in the notation $\mathsf A=\bigl(\begin{smallmatrix}a&\zeta\\\zeta&b\end{smallmatrix}\bigr)$ with $p$ first. On the torus $\mathsf A$ is real symmetric, so $|\det(\mathsf A+i)|\ge1$ and $|r|^2\le\Delta(\mathsf A)$. At the origin $\mathsf A=i\operatorname{diag}(1/d_p,1/d_q)$ and $r=(1-d_p)/(1+d_p)$. Take $p$ with $d_p\ge2$, so that $|r(0)|\ge1/3$. The sub-mean value property of $\log|r|$ \cite[Chapter~3]{Rud69} gives $\E(-\log|r|)\le\log 3$, and Markov's inequality finishes.
+\end{proof}
+
+\subsection{Signs, given the sum}
+
+\begin{lemma}\label{lem:cond}
+Let $X_1,X_2,\dots$ be independent standard Cauchy, $\mathsf T_k=\sum_{i\le k}\sgn X_i$ and $\mathsf S_k=\sum_{i\le k}X_i$. For every $\tau_0>0$ there are $\varepsilon_k\to0$ with $\Var\,\E[e^{is\mathsf T_k}\mid\mathsf S_k]\le s^2k\,\varepsilon_k$ whenever $|s|\sqrt k\le\tau_0$.
+\end{lemma}
+
+\begin{proof}
+Put $\varphi_s(\xi)=\E e^{is\sgn X+i\xi X}=\cos s\,e^{-|\xi|}-\sin s\,H(\xi)$, $H(\xi)=\E[\sgn X\sin\xi X]$. Here $|H(\xi)|\le C|\xi|(1+\log^+(1/|\xi|))$ and $|H(\xi)|\le C/|\xi|$. For $|\tau|\le\tau_0$, the Fourier transform of the measure $\E[e^{i\tau\mathsf T_k/\sqrt k};\,\mathsf S_k/k\in dy]$ is $\varphi_{\tau/\sqrt k}(\eta/k)^k$, which tends to $e^{-\tau^2/2-|\eta|}$. Its derivative in $\tau$ tends to $-\tau e^{-\tau^2/2-|\eta|}$. Both have integrable bounds uniform in $k$ large and $|\tau|\le\tau_0$, apart from a part of vanishing integral: for $1\le|\eta|\le k$ one has $|\varphi_{\tau/\sqrt k}(\eta/k)|\le e^{-|\eta|/(4k)}$, and for $|\eta|>k$ one has $|\varphi_{\tau/\sqrt k}(\eta/k)|\le\min(1/2,Ck/|\eta|)$. By Fourier inversion the densities converge, uniformly, to $e^{-\tau^2/2}f(y)$ and $-\tau e^{-\tau^2/2}f(y)$, where $f$ is the Cauchy density, which is also the density of $\mathsf S_k/k$. Hence $\Phi_k(\tau)=\E[e^{i\tau\mathsf T_k/\sqrt k}\mid\mathsf S_k]$ has a derivative in $\tau$ which converges pointwise to a constant. It is bounded in $L^4$, so $\|\Phi_k'(\tau)-\E\Phi_k'(\tau)\|_2\to0$ uniformly for $|\tau|\le\tau_0$. Integrating from $\tau=0$, where $\Phi_k=1$, gives $\|\Phi_k(\tau)-\E\Phi_k(\tau)\|_2=o(1)|\tau|$.
+\end{proof}
+
+\section{The hub matrix}\label{sec:mat}
+
+For a centre with core edges to $A$ and $k$ branches, let $M=\operatorname{diag}(c_r)_{r\in A}-uu^{\mathsf T}/C$ be the Schur complement on $A$; here $u=(u_r)_{r\in A}$ and $C=\sum_{m\le d+k}c_m$, where $d=|A|$, $d+k\ge3$ and $c_{d+1},\dots,c_{d+k}$ are the inputs. These are $d+k$ independent standard Cauchy variables, and $\sgn u_r$ are independent fair signs, independent of them.
+
+For $k=0$ the limit in part~(ii) below, with the substitution used to prove it, and part~(iii) are in \cite[Lemma~3]{Shm26} and its proof. Here branches add the cotangents $c_{d+1},\dots,c_{d+k}$, and we need bounds which are uniform in $k$.
+
+\begin{lemma}\label{lem:star}
+\textup{(i)} $M$ and $-M$ have the same law, each diagonal entry of $M$ is standard Cauchy, and $\Prob(\|M\|>t)\le C/t$ uniformly in $k$, with $\|M\|$ the largest modulus of an entry.
+
+\textup{(ii)} For symmetric $Q$ on $A$, $n\bigl(1-\E\cos(\tr(QM)/n)\bigr)$ tends to
+\[
+\psi_{d,k}(Q)=\pi\int_{\{c_1+\dots+c_{d+k}=0\}}\E_{\pm}\,|u^{\mathsf T}Qu|\ \prod_{m\le d+k}\frac{1}{\pi(1+c_m^2)}\ dc_1\cdots dc_{d+k-1},
+\]
+where $u_r=\pm\sqrt{1+c_r^2}$ with independent fair signs. Moreover $1-\E\cos(\tr(QM)/n)\le C\|Q\|/n$ uniformly in $k$.
+
+\textup{(iii)} $\psi_{d,k}(Q)=0$ only for $Q=0$.
+\end{lemma}
+
+\begin{proof}
+(i) Symmetry is the change of sign of all phases. With $h_r=C-c_r$ we have $M_{rr}=(c_rh_r-1)/(c_r+h_r)$$\,=\cot(t_r+\eta)$ with $\cot\eta=h_r$, hence standard Cauchy and independent of the $c_m$, $m\ne r$. Also $M_{rs}^2=(c_r-M_{rr})(c_s-M_{ss})$. So $\|M\|\le\max_r(|M_{rr}|+|c_r-M_{rr}|)$, and each term has tail $O(1/t)$.
+
+(ii) Let $\|M\|>\varepsilon n$, $n$ large. If all $|M_{rr}|\le\varepsilon n/4$, some $|M_{rs}|>\varepsilon n$ with $r\ne s$, and then $|c_r|,|c_s|>\varepsilon n/4$: indeed one of them, say $|c_r|$, exceeds $\varepsilon n/4$ by the product formula, and if $|c_s|\le\varepsilon n/4$ then $|c_r-M_{rr}|>2\varepsilon n$ and $|M_{rs}|=|c_r-M_{rr}|\,|u_s/u_r|\le\frac87(1+|c_s|)$, a contradiction. Two large independent cotangents have probability $O(n^{-2})$. Fix $K$. If $|M_{rr}|>\varepsilon n/4$ and $\max_m|c_m|>2(d+k)K$, then some $|c_m|$ with $m\ne r$ exceeds $K$: otherwise $|c_r|>2(d+k)K\ge2|h_r|$ and $M_{rr}$ is bounded. By the independence in (i),
+\[
+\limsup_{n}\ n\,\Prob\bigl(\|M\|>\varepsilon n,\ \max_m|c_m|>2(d+k)K\bigr)\le C_{d,k}/(\varepsilon K).
+\]
+On the box $\max|c_m|\le 2(d+k)K$, the matrix $M/n$ is large only if $w=nC$ is bounded, and then $M/n\to-uu^{\mathsf T}/w$. Changing the variable $c_{d+k}$ to $w$ therefore shows that $n\Prob(M/n\in\cdot)$ converges vaguely on nonzero matrices to the image under $-uu^{\mathsf T}/w$ of the product of the Cauchy densities on the hyperplane $\sum c_m=0$, the fair signs and $dw$. The contribution of $\|M\|\le\varepsilon n$ to $n\E(1-\cos(\tr(QM)/n))$ is at most $C\|Q\|^2n^{-1}\E[\|M\|^2;\|M\|\le\varepsilon n]\le C\|Q\|^2\varepsilon$, by (i). Since $\int_\R(1-\cos(\alpha/w))dw=\pi|\alpha|$, (ii) follows. The uniform bound follows from (i) and $1-\cos x\le\min(2,x^2/2)$.
+
+(iii) If $\psi_{d,k}(Q)=0$ then $u^{\mathsf T}Qu=0$ for all $c$ on the hyperplane and all signs. The signs give $Q_{rs}=0$ for $r\ne s$ and $\sum_rQ_{rr}(1+c_r^2)=0$. At $c=0$ this is $\tr Q=0$; at $c_r=s$, $c_m=-s$ and the rest $0$ it gives $Q_{rr}+Q_{mm}=0$ if $m\in A$ and $Q_{rr}=0$ if $m\notin A$. With $d\ge2$ and $d+k\ge3$ this forces $Q=0$.
+\end{proof}
+
+A direct edge has $\tr(QM_e)=\alpha\,v_+^{\mathsf T}Qv_+/2-\alpha^{-1}v_-^{\mathsf T}Qv_-/2$ with $v_\pm=(1,\pm1)$ on its ends and $\alpha=c-u=-\tan(t_e/2)$ standard Cauchy. The two variables $\alpha$, $-1/\alpha$ multiply to $-1$, so $\E\bigl|(e^{i\lambda\alpha/n}-1)(e^{-i\lambda'/(\alpha n)}-1)\bigr|\le|\lambda\lambda'|/n^2$. Hence, in a sum of $qn$ such edges divided by $n$, the two combinations become independent Cauchy variables of scale $q$.
+
+\section{The second moment of a centre}\label{sec:star}
+
+For $m\ge3$ and $x\in\R^m$ let $W(x)$ be $B_z(x)$ of \eqref{eq:B} for a centre with $m$ core edges and no branches, and $F_m(x)=\E W(x)^2$; then $\E W(x)=0$. An edge with $x_r=0$ has $\tau_r=-\sgn c_r$, which is exactly the contribution $-\sgn R$ of a branch. So a centre with core edges to $A$ and $k$ branches has score
+\[
+W_z(x)=B_z(x)-\sum_\gamma\sgn R_\gamma,\qquad \E W_z(x)^2=F_{|A|+k}(x_A,0^k).
+\]
+Clearly $F_m$ is symmetric in its arguments and $F_m(\lambda x)=F_m(x)$ for $\lambda\ne0$. Since $B_z$ is bounded and the branch signs have variance $k$, $|F_{d+k}(x,0^k)-k|\le C(1+\sqrt k)$ for $x\in\R^d$, $d\le h$.
+
+\begin{lemma}\label{lem:cont}
+For $x\ne0$, $W(x')\to W(x)$ almost surely as $x'\to x$. Hence $F_m$ is continuous on $\R^m\setminus\{0\}$. For a direct edge, $|\tau_e|=1$ a.s.\ whenever its two values are not both zero, and $\tau_e$ has the same continuity.
+\end{lemma}
+
+\begin{proof}
+The number $y=\sum u_ax_a/\sum c_a$ is a.s.\ nonzero. If $x_a\ne0$, the numbers $u_ay-c_ax_a$ and $u_ax_a-c_ay$ are a.s.\ nonzero: if $x$ has no other nonzero entry this follows from $C-c_a$ having a density, and otherwise they are nonconstant analytic functions of another phase $t_b$ with $x_b\ne0$. So all signs are locally constant. If $x_a=0$, then for $x'$ near $x$ the terms $-\sgn(u_ax'_ay')$ and $\sgn(x'_a(u_ay'-c_ax'_a))$ cancel, and the third tends to $-\sgn c_a$. For a direct edge, say $|x_q|\le|x_p|$ and $\rho=x_q/x_p$; one checks $\tau_e=\sgn(\sin t_e)\,\sgn(\rho-\cos t_e)$, and symmetrically in the other case.
+\end{proof}
+
+\begin{proposition}\label{prop:F}
+\textup{(i)} $F_3(1,0,0)=F_3(1,1,0)=2$. \textup{(ii)} $F_3(1,w,0)>2$ for $0<w<1$. \textup{(iii)} $F_m(1,1,0,\dots,0)<F_m(1,0,\dots,0)$ for $m\ge4$.
+\end{proposition}
+
+\begin{proof}
+\emph{The axis.} For $x=(1,0,0)$, \eqref{eq:B} reduces to $W=-\sgn R+\sgn(c_2+c_3)-\sgn c_2-\sgn c_3$ with $R=(c_1h-1)/(c_1+h)$, $h=c_2+c_3$, which is standard Cauchy and independent of $c_2,c_3$. The last three terms have square $1$, so $F_3=2$.
+
+\emph{Two nonzero values.} Let $x=(1,w,0)$, $0<w\le1$, $r=c_3$. Changing all signs of the phases we may condition on $r>0$. By homogeneity let the centre value be $1$ and the hub values $z$, $wz$. Write $t,s$ for the first two phases, $e=(z-\cos t)/\sin t$ and $f=(wz-\cos s)/\sin s$ for the derivatives at the centre, so $e+f=r$ by Kirchhoff, and $k=\sin t-e\cos t$, $l=\sin s-f\cos s$. Then
+\[
+z=\frac{D_0}{L},\qquad D_0=\sin(t+s)+r\sin t\sin s,\qquad L=w\sin t+\sin s,
+\]
+The terms of \eqref{eq:B} are as follows. First, $C=zL/(\sin t\sin s)$. The first edge contributes the three terms
+\[
+-\sgn(z/\sin t),\qquad\sgn(zk),\qquad\sgn e .
+\]
+The second edge contributes the same with $wz$, $l$, $f$, and the third edge contributes $-\sgn r$. Now
+\[
+\sgn C-\sgn(z/\sin t)-\sgn(wz/\sin s)=-\sgn(zL),
+\]
+and $\sgn e+\sgn f-\sgn r=\sgn(ef)$ because $e+f=r>0$. So, with $d=\sgn D_0$, $g_1=\sgn(zk)$, $g_2=\sgn(zl)$ and $P=\sgn(ef)$,
+\[
+W=-d+g_1+g_2+P .
+\]
+Since $W$ is a sum of four signs,
+\begin{equation}\label{eq:W2}
+W^2=2+2\,d g_1g_2P+16\cdot\mathbf 1[|W|=4].
+\end{equation}
+We claim $\E[dg_1g_2P\mid r]=0$. Since $z=\cos t+e\sin t$ and $wz=\cos s+f\sin s$ with $f=r-e$, we have $k^2=1+e^2-z^2$, $l^2=1+f^2-w^2z^2$. So a pair $(z,e)$ with both right sides positive has four preimages, $k=\sigma_1\sqrt{1+e^2-z^2}$, $l=\sigma_2\sqrt{1+f^2-w^2z^2}$, with
+\[
+\sin t=\frac{ez+k}{1+e^2},\qquad\sin s=\frac{fwz+l}{1+f^2},
+\]
+and these four charts of $(z,e)$ cover the torus of $(t,s)$ up to a null set. Differentiating gives
+\[
+\Bigl|\frac{\partial(t,s)}{\partial(z,e)}\Bigr|=\frac{|L|}{|kl|}.
+\]
+Hence
+\[
+dg_1g_2P\,\Bigl|\frac{\partial(t,s)}{\partial(z,e)}\Bigr|=\frac{\sgn(z)\,P}{|kl|}\,\sigma_1\sigma_2\Bigl(w\,\frac{ez+k}{1+e^2}+\frac{fwz+l}{1+f^2}\Bigr).
+\]
+The bracket is a function of $\sigma_1$ plus a function of $\sigma_2$, so the sum over the four preimages vanishes. The Jacobians are integrable, their total being at most the area of the torus, which proves the claim. By \eqref{eq:W2}, $F_3(1,w,0)=2+16\,\Prob(|W|=4)$.
+
+\emph{No extreme values at $w=1$.} Adding $\pi$ to $t$ and $s$ keeps $W$, so let $z>0$. If $W=4$ then $d=-1$ and $e,f,k,l>0$, so $\sin t,\sin s>0$, $L>0$ and $D_0=zL>0$, a contradiction. If $W=-4$ then $d=1$, $k,l<0$ and $ef<0$; let $e>0>f$, so $e>|f|$ since $e+f=r>0$. Here $\sin s<0$. If $z\le1$ then $|k|\ge e\ge ez$, so $\sin t\le0$ and $L<0$. If $z>1$ then
+\[
+\sin t=\frac{z^2-1}{ez+|k|},\qquad -\sin s=\frac{z^2-1}{|f|z-|l|}>\sin t,
+\]
+the second denominator being positive. Again $L<0$, contradicting $D_0=zL>0$. This proves (i).
+
+\emph{(ii)} Let $0<w<1$, $f=-b$ with $b>0$ small and $e=\sqrt{(1+b^2)/w^2-1}$, so that $r=e-b>0$. At $z_0=\sqrt{1+e^2}$ both $k$ and $l$ vanish, and there $L/(wz_0)=e/(1+e^2)-b/(1+b^2)>0$. For $z$ slightly below $z_0$ take the negative roots: then $D_0=zL>0$, both sines are nonzero and $-d=g_1=g_2=P=-1$. This is a regular point, so $\Prob(|W|=4)>0$.
+
+\emph{(iii)} Let $m\ge4$, $n'=m-2\ge2$, let $R$ be the sum of the $n'$ cotangents of the edges with value zero, which are independent standard Cauchy variables, $T$ the sum of their signs and $\bar T(r)=\E[T\mid R=r]$. For $x=(1,1,0^{n'})$ or $(1,0,0^{n'})$ one has $W=W_1+\sgn R-T$, where $W_1$ is the three-valent score of the same two values with third cotangent $R$. Also $f_{n'}(r)=n'/(\pi(n'^2+r^2))$ is the density of $R$. Given $R=r>0$, $W=W_1(r)+1-T$, and $T$ is independent of the first two phases. The proof of (i) gives $\E[W_1^2\mid r]=2$ in both cases, for every value $r$ of the third cotangent. So with $\delta(r)=\E W_1^{(1,1)}(r)-\E W_1^{(1,0)}(r)$ and the symmetry $r\to-r$,
+\begin{equation}\label{eq:diff}
+F_m(1,1,0,\dots)-F_m(1,0,0,\dots)=4\int_0^\infty \Lambda(r)\,\delta(r)\,dr,\qquad \Lambda=f_{n'}(1-\bar T).
+\end{equation}
+
+\emph{The function $\delta$.} In the diagonal case $d,g_1,g_2$ have mean zero (for $g_1$: $\sgn(zk)=\sgn(D_0\mathcal N)$ with $\mathcal N=1-(\cos s+r\sin s)\cos t+\sin s\sin t$ and $\partial_t\mathcal N=D_0$), so $\E W_1=\E P$. With $\alpha=(t+s)/2$, $\gamma=(t-s)/2$, which are independent and uniform mod $\pi$, one finds $P=1$ exactly when $|\tan\gamma|<1/|2/r-\cot\alpha|$. In the axis case $\E W_1=\frac2\pi\arctan r-1$. Hence, $X$ being standard Cauchy,
+\[
+\delta(r)=\frac4\pi\,\E\arctan\frac{1}{|2/r-X|}-\frac2\pi\arctan r,\qquad\delta(0+)=\delta(\infty)=0.
+\]
+For independent standard Cauchy $X,X'$ one has $\E[\sgn X\mid X+X'=a]=\pi^{-1}\bigl(\arctan a+a^{-1}\log(1+a^2)\bigr)$ and $\frac{d}{da}\,\E\arctan\frac1{|a-X|}=-\frac{2}{4+a^2}\,\E[\sgn X\mid X+X'=a]$. Differentiating under the expectation therefore gives
+\[
+\delta'(r)=\frac{4g(r)}{\pi^2(1+r^2)},\qquad g(r)=\frac r2\log\Bigl(1+\frac4{r^2}\Bigr)-\arctan\frac r2 .
+\]
+Here $g'=\frac12\log(1+4/r^2)-6/(r^2+4)$ and $g''=8(r^2-2)/(r(r^2+4)^2)$. So $g'$ decreases up to $\sqrt2$ and then increases to $0$; $g$ increases and then decreases, from $g(0+)=0$ to $g(\infty)=-\pi/2$, and $g(\sqrt2)>0$. Thus $g$ has one zero $r_0>\sqrt2$, is positive before and negative after it, and $\delta>0$ on $(0,\infty)$.
+
+\emph{$\delta/H$ increases, where $H(r)=r/(1+r^2)$.} The sign of $(\delta'/H')'$ away from $r=1$ is that of $(1-r^4)g'+4rg$. For $r\le1/2$ both $g'$ and $g$ are positive. On $[1/2,1]$, concavity gives $g\ge\min(g(1/2),g(1))>0.3$ and $g'\ge g'(1)>-0.4$, so the expression is positive. For $r>r_0$, $-r^2g'$ increases (use $\log(1+4/r^2)<4/r^2$), whence $-g(r)\le -r^2g'(r)(1/r_0-1/r)$, and
+\[
+(1-r^4)g'+4rg\ge(-g')\Bigl(r^2\bigl[(r-2/r_0)^2+4-4/r_0^2\bigr]-1\Bigr)>0 .
+\]
+On $(0,1)$, $\delta/H$ is the average of $\delta'/H'$ over $(0,r)$ with weight $H'$, hence increasing; on $(r_0,\infty)$ it is the average over $(r,\infty)$ with weight $-H'$, hence increasing; on $[1,r_0]$, $\delta$ increases and $H$ decreases.
+
+\emph{The weight $\Lambda$.} One has $\Lambda(0)=f_{n'}(0)>0$, and, with $c=n'-1$, $\mathsf B=r^2+c^2$, $\mathsf C=(r+t)^2+c^2$, $\mathsf N=2c+1-2rt-t^2$,
+\[
+\Lambda(r)=\frac{2n'c}{\pi^2(r^2+n'^2)}\int_0^\infty\frac{\mathsf N}{\mathsf C}\,\frac{dt}{1+t^2}.
+\]
+Put $\mathsf A=r(r+t)-c^2$. Then $\partial_r(\mathsf{BN/C})=2t(\mathsf{B/C})(\mathsf{NA/(BC)}-1)<0$: if $\mathsf N,\mathsf A<0$ then $-\mathsf N<\mathsf C$ and $-\mathsf A\le\mathsf B$; if both are positive then $\mathsf{BC}=\mathsf A^2+c^2(2r+t)^2>4c^2\mathsf A\ge\mathsf{NA}$; otherwise it is clear. So $\Lambda$ is a positive function times a decreasing one, and changes sign at most once. Finally $\int_0^\infty \Lambda H=0$, that is, $\E[\sgn(R)H(R)]=\E[TH(R)]$: from $H(y)=\int_0^\infty e^{-\lambda}\sin(\lambda y)d\lambda$ the convolution of $H$ with $f_{c}$ is $x/(n'^2+x^2)$, and both sides equal $\frac{2n'}{\pi}\int_0^\infty x\,dx/((1+x^2)(n'^2+x^2))$. Hence $\Lambda$ changes sign exactly once, from positive to negative, at some $r_1$. With $\lambda=\delta(r_1)/H(r_1)$, the product $\Lambda\,(\delta-\lambda H)$ is negative on both sides of $r_1$, and $\int \Lambda\delta=\int \Lambda(\delta-\lambda H)<0$. Now \eqref{eq:diff} gives (iii).
+\end{proof}
+
+\section{Leaves dominate: \texorpdfstring{$n=o(\ell)$}{n = o(l)}}\label{sec:leaf}
+
+\begin{proposition}\label{prop:leaf}
+If $n\to\infty$ and $n=o(\ell)$, then for any sections $e_0$, $D/s\to N(0,1)$ with $s^2=b+\mathsf V$, which is of order $\ell$, and $\E D^8\le C\ell^4$.
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:dec} the sum of the $B_i$ is $O(\sqrt n)=o(\sqrt\ell)$ in every $L^r$ by Lemma~\ref{lem:sup}. There are $b'\in\{b-1,b\}$ branches other than $\gamma_0$, and $b'+\mathsf V\ge c\ell$ by Lemma~\ref{lem:marks}(i). Now use Lemma~\ref{lem:marks}(ii), (iii).
+\end{proof}
+
+\section{Comparably many sites: \texorpdfstring{$\ell=O(n)$}{l = O(n)}}\label{sec:comp}
+
+Let $\ell\le C_0n$ and fix sections $e_0$. Pass to a subsequence on which $H_0$ is a fixed set. Let $p_{A,k}$ be the limit of the number of centres with core edges to $A$ and $k$ branches, divided by $n$. Let $q_{rs}$ and $\lambda_r$ be the limits of the numbers of direct edges $rs$ and of branches at the hub $r$, over $n$. Let also $\kappa=\lim b/n$ and $\nu_0=\lim\mathsf V/n$, all limits being assumed to exist. The number of centres with more than $K$ branches is at most $C_0n/K$, so $\sum p_{A,k}+\sum q_{rs}=1$. Call a set $A$ \emph{positive} if some $p_{A,k}>0$ and a pair positive if $q_{rs}>0$. Let $H$ be the set of hubs in positive sets and pairs, and call the connected components of the hypergraph they form the \emph{blocks}. A block is \emph{marked} if it contains a positive centre set.
+
+\subsection{The bulk and the rest}
+If $e_0$ is a core edge let $G'=G-e_0$ and let the \emph{ports} be its ends; otherwise let $G'=G-\gamma_0$ (keeping $v_0$) and let $v_0$ be the port. The \emph{bulk} consists of all sites other than $i_0$ whose set $A$ or pair is positive, with their branches, and of all branches $\gamma\ne\gamma_0$ at hubs $r\in H$ with $\lambda_r>0$. Let $nS$ be the Schur complement on $H$ of the matrix of the bulk. It is block diagonal, a sum of the matrices of Section~\ref{sec:mat} and of the diagonal terms $R_\gamma$. Let $G_*$ be the rest of $G'$, with retained set $H$, and the ports not in $H$ as its ports. Every other vertex of $G_*$ has an edge, the retained degrees are $d_r=o(n)$, and a port not in $H$ has $d\ge1$, and $d\ge2$ when $e_0$ is a core edge. The rest and the bulk use disjoint phases.
+
+The eigenfunction satisfies $N_{G'}z=j$, supported on the ports. (In the branch case $j$ is a number and we take $j=1$.) Eliminating the bulk and then $G_*$, with the notation of Section~\ref{sec:tools} for $G_*$, gives
+\[
+(nS+\mathsf E)x=\mathsf Gj,
+\]
+where the column of $\mathsf G$ for a port $p\in H$ is the unit vector $e_p$ and for a port $p\notin H$ is $-\mathsf Fe_p$, and the values at the ports are $\bar{\mathsf A}j+\mathsf G^{\mathsf T}x$, where $\bar{\mathsf A}$ is $\mathsf A$ extended by zeros. Put $D_\bullet=S+\mathsf E/n$, $F=\mathsf G/\sqrt n$, $\hat x=\sqrt n\,x$. Then
+\begin{equation}\label{eq:sys}
+D_\bullet\hat x=Fj,\qquad B=\bar{\mathsf A}+F^{\mathsf T}D_\bullet^{-1}F,
+\end{equation}
+and in the core edge case $j$ is the unit vector with $j^{\mathsf T}Q(B)j=0$ and label $\sigma$. By \eqref{eq:EFA}, $\mathsf E/n\to0$ and $F\to0$ in probability, and $\mathsf A$ is tight. Moreover $\Delta(\bar{\mathsf A})$ is bounded away from $0$ in probability: if a port lies in $H$ then $\bar{\mathsf A}$ has a zero row and $\Delta\ge1$, and if neither does, use Lemma~\ref{lem:gap}.
+
+\subsection{The limit of \texorpdfstring{$S$}{S}}
+For a block $b$ let $\mathcal S_b$ be the linear span of $\Sym(A)$ over positive centre sets $A$ in $b$, of $v_\pm v_\pm^{\mathsf T}$ over positive pairs, and of $e_re_r^{\mathsf T}$ for $r\in b$ with $\lambda_r>0$.
+
+\begin{lemma}\label{lem:S}
+$S\to S_\infty$ in law, the blocks of $S_\infty$ are independent, the block $b$ has a density on $\mathcal S_b$ which is positive near $0$, and $S_\infty$ is a.s.\ invertible. All $S$ lie in $\mathcal S=\oplus_b\mathcal S_b$.
+\end{lemma}
+
+\begin{proof}
+The last assertion is clear. The characteristic function of $S$ is the product over bulk sites and branches. By Lemma~\ref{lem:star}(ii) and the remark on direct edges, and since sites with more than $K$ branches contribute at most $C/K$ to its logarithm, it tends to $\exp(-\Phi(Q))$ with
+\[
+\Phi(Q)=\sum_{A,k}p_{A,k}\,\psi_{|A|,k}(Q_A)+\sum_{rs}\frac{q_{rs}}{2}\bigl(|v_+^{\mathsf T}Qv_+|+|v_-^{\mathsf T}Qv_-|\bigr)+\sum_{r\in H}\lambda_r|Q_{rr}| .
+\]
+On $\mathcal S$, $\Phi(Q)=0$ forces, by Lemma~\ref{lem:star}(iii), $Q$ to be orthogonal in the trace product to every generator, so $Q=0$. By homogeneity $\Phi(Q)\ge c\|Q\|$ on $\mathcal S$, which gives a continuous density, positive at $0$. Finally $\mathcal S_b$ contains a diagonal matrix with positive entries (add the identities of its sets and pairs), so $\det$ does not vanish identically on $\mathcal S_b$.
+\end{proof}
+
+\subsection{Scores}
+Fix $K_1$. The \emph{scored} sites are the bulk direct edges and the bulk centres with at most $K_1$ branches. For $x=(x_A)$, $x_A$ a unit vector on each positive set or pair, let
+\[
+\mathcal G(x)=n^{-1/2}\sum_{\text{scored}}W_i(x_{A(i)}),
+\]
+where $W_i$ is as in Section~\ref{sec:star}, and $W_e=\tau_e$ for a direct edge. Let $X=(x|_A/|x|_A|)_A$ be the directions of the eigenfunction. By \eqref{eq:dec},
+\begin{equation}\label{eq:split}
+\frac{D}{\sqrt n}=\mathcal G(X)-n^{-1/2}\sum_{\gamma\in\Gamma}\sgn R_\gamma+n^{-1/2}\sum_wU_w+\mathrm{err},\qquad\|\mathrm{err}\|_2\le C\,K_1^{-1/2}+o(1),
+\end{equation}
+where $\Gamma$ consists of the branches $\gamma\ne\gamma_0$ not at scored centres; the error estimate is Lemma~\ref{lem:sup} applied to the other sites.
+
+\begin{lemma}\label{lem:G}
+$\mathcal G$ converges weakly, as a process, to a centred Gaussian process $\mathcal G_\infty$ with continuous paths and
+\[
+\E\,\mathcal G_\infty(x)^2=\sum_{A}\sum_{k\le K_1}p_{A,k}F_{|A|+k}(x_A,0^k)+\sum_{rs}q_{rs},
+\]
+and for finitely many $x$ the pair $(\mathcal G(x),S)$ converges to independent limits.
+\end{lemma}
+
+\begin{proof}
+For a fixed type $(A,k)$, or a fixed pair, the sites are independent with the same law, and $W(x)$ is a bounded sum of signs of quadratic forms in $x$ and of branch signs. Such a class is Donsker \cite[Theorems~2.5.2 and~2.6.7]{vdVW96}, and by Lemma~\ref{lem:cont} the distance $\|W(x)-W(x')\|_2$ is continuous on the product of spheres. There are finitely many types with $k\le K_1$, and those with $p_{A,k}=0$ contribute $o(1)$ by Lemma~\ref{lem:sup}. This gives the process. For the independence we argue as in \cite[Lemma~4]{Shm26}: each site adds $g_i=n^{-1/2}\sum_mt_mW_i(x^{(m)})$ and $m_i=\tr(QM_i)/n$ to the two exponents, and
+\[
+\bigl|\E e^{i(g_i+m_i)}-\E e^{ig_i}\,\E e^{im_i}\bigr|\le Cn^{-1/2}\,\E\min(2,C\|M_i\|/n)+Cn^{-2}\le C'n^{-3/2}\log n .
+\]
+The sum over $O(n)$ sites tends to $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:semi}
+Let $(\Gamma_n,S_n)\to(\Gamma_\infty,S_\infty)$ in law, with $S_n$ in a finite-dimensional space $\mathcal S$, $S_\infty$ with a density on $\mathcal S$ and independent of $\Gamma_\infty$. Then $\E g(\Gamma_n)\mathbf 1_{\Lambda_n}(S_n)-\E g(\Gamma_\infty)\,\Prob(S_n\in\Lambda_n)\to0$ for bounded continuous $g$ and any sets $\Lambda_n\subset\mathcal S$ given by Boolean combinations of at most $N_0$ sign conditions on polynomials of degree at most $d_0$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat a subsequence on which the Boolean rule is fixed and each polynomial either vanishes identically on $\mathcal S$ or, normalised in its coefficients, converges to a nonzero polynomial. Let $\Lambda$ be the limiting set. Realise $(\Gamma_n,S_n)\to(\Gamma_\infty,S_\infty)$ almost surely. Outside the zero sets of the limit polynomials, a null set for $S_\infty$, both $\mathbf 1_{\Lambda_n}(S_n)$ and $\mathbf 1_{\Lambda_n}(S_\infty)$ tend to $\mathbf 1_\Lambda(S_\infty)$. Apply bounded convergence, with $g$ and with $g=1$.
+\end{proof}
+
+\subsection{The limit law}
+
+\begin{proposition}\label{prop:limit}
+After passing to a further subsequence, $X\to X_\infty$ in law and $D/\sqrt n\to\sqrt{\mathsf W}\,\mathsf Z$, where $\mathsf Z$ is standard normal, independent of $X_\infty$, and
+\[
+\mathsf W=\nu_0+\kappa+\sum_{A,k}p_{A,k}\bigl(F_{|A|+k}(X_{\infty,A},0^k)-k\bigr)+\sum_{rs}q_{rs}.
+\]
+Moreover $\E D^8\le Cn^4$.
+\end{proposition}
+
+\begin{proof}
+The moment bound follows from \eqref{eq:dec} and Lemmas~\ref{lem:sup} and~\ref{lem:marks}(ii). Choose the subsequence with $X$ convergent; $X$ does not depend on $K_1$.
+
+Condition on the phases of $G_*$ and on $\sigma$. By \eqref{eq:sys} the set of $S\in\mathcal S$ for which $X$ lies in a given box is defined by a formula of fixed form with real parameters, so it is a Boolean combination of boundedly many sign conditions on polynomials of bounded degree, uniformly in the parameters \cite[Theorem~14.16]{BPR06}. The process $\mathcal G$ is independent of those phases and of $\sigma$. Lemmas~\ref{lem:G} and~\ref{lem:semi} therefore give $\E g(\mathcal G(x))\mathbf 1[X\in\text{box}]=\E g(\mathcal G_\infty(x))\,\Prob(X\in\text{box})+o(1)$ for finitely many $x$. So $(\mathcal G,X)$ converges to $(\mathcal G_\infty,X_\infty)$ with independent components, and by equicontinuity $\mathcal G(X)\to\mathcal G_\infty(X_\infty)$.
+
+Next, group the branches of $\Gamma$ by the vertex $g$ where they are attached, with sign sum $T_g$ and input sum $R_g$. The matrices $S$, $\mathsf E$, $F$, $\mathsf A$ depend on these branches only through $R_g$, and $\mathcal G$ does not depend on them. So given the core phases, $\sigma$, the outputs of the branches which are not in $\Gamma$, and all $R_g$ (these determine $\mathcal G$ and $X$), the characteristic function of $-n^{-1/2}\sum_gT_g$ at $t$ is $\prod_g\E[e^{-itT_g/\sqrt n}\mid R_g]$. The variance of this product is at most the sum of the variances of the factors. Fix $K_2\le K_1$. A group of size $k_g\le K_2$ has variance at most $t^2k_g/n$. Such a group sits at a hub or at a centre which is not in the bulk (the site $i_0$ included), because bulk centres with at most $K_1$ branches are scored; so these groups have total size $o(n)$. The larger groups are covered by Lemma~\ref{lem:cond}. Letting $n\to\infty$ and then $K_1\ge K_2\to\infty$, the product is asymptotically its mean $\cos(t/\sqrt n)^{|\Gamma|}$. Here $|\Gamma|/n\to\kappa_{K_1}=\kappa-\sum_A\sum_{k\le K_1}kp_{A,k}$.
+
+Finally, the $U_w$ are functions of outputs which are independent of the core phases, of the outputs $R_\gamma$ and of $\sigma$, hence of $\mathcal G$, $X$ and $\Gamma$'s signs. By Lemma~\ref{lem:marks}(iii), $n^{-1/2}\sum U_w$ adds an independent $N(0,\nu_0)$. So the main part of \eqref{eq:split} is asymptotically a centred Gaussian with variance $\nu_0+\kappa_{K_1}+\E[\mathcal G_\infty(x)^2]_{x=X_\infty}$, up to an error which vanishes as $K_1\to\infty$. Letting $K_1\to\infty$ gives the claim; the series converges by the bound $|F-k|\le C(1+\sqrt k)$ and $\sum kp_{A,k}\le\kappa$.
+\end{proof}
+
+\subsection{The variance is not constant}
+
+\begin{proposition}\label{prop:nonconst}
+If some $p_{A,k}>0$ then $\mathsf W$ is not almost surely constant.
+\end{proposition}
+
+\begin{proof}
+Let $Y_b=\hat x_b/|\hat x_b|$ for each marked block $b$; the eigenfunction being generic, $\hat x_b\ne0$. For each marked block $i$ replace the bulk data of block $i$ by an independent copy, keeping everything else, including $G_*$ and $\sigma$. The new system has the law of the old one. Primes denote the new quantities. Pass to a subsequence with joint convergence in law of $S$, $\mathsf A$, the new blocks, $(Y_b)$, $(Y'_b)$ and the index $I$ of a marked block of smallest $|\hat x_b|$, and realise it almost surely. All estimates below hold for large $n$ with constants depending on the sample. Recall $F\to0$, $\mathsf E/n\to0$ and $D_\bullet\to S_\infty$.
+
+Put $Z=D_\bullet^{-1}F$, $Z'=D_\bullet'^{-1}F$. From \eqref{eq:sys}, $B'-B=-Z'^{\mathsf T}(S'-S)Z$, so $(B'-B)j=-Z'^{\mathsf T}(S'-S)\hat x=O(\|F\|\,|\hat x_i|)$, as $S'-S$ lives in block $i$. Hence in the core edge case
+\[
+j^{\mathsf T}Q(B')j=((B'-B)j)^{\mathsf T}J\,(B'j+Bj)=O(\|F\|\,|\hat x_i|).
+\]
+Now $B,B'\to\bar{\mathsf A}_\infty$ and $\Delta(\bar{\mathsf A}_\infty)>0$. So $Q(B')$ is indefinite with determinant bounded away from $0$, its two isotropic lines stay apart, and $j$ is within a constant times $|j^{\mathsf T}Q(B')j|$ of one of them. Since $|j_\perp^{\mathsf T}Q(B)j|=\Delta(B)^{1/2}$ is bounded below, that line has the label $\sigma$. Therefore $|j'-j|=O(\|F\|\,|\hat x_i|)$; in the branch case $j'=j$. Subtracting the two equations \eqref{eq:sys},
+\[
+D'_\bullet(\hat x'-\hat x)=F(j'-j)-(S'-S)\hat x .
+\]
+Thus $\hat x'-\hat x=O(|\hat x_i|)$, and then, writing $D'_\bullet=S'+\mathsf E/n$, block by block,
+\[
+S'_b(\hat x'-\hat x)_b=-\bigl((S'-S)\hat x\bigr)_b+o(|\hat x_i|).
+\]
+Hence $\hat x'_i=S_i'^{-1}S_i\hat x_i+o(|\hat x_i|)$ and $\hat x'_b=\hat x_b+o(|\hat x_i|)$ for $b\ne i$. So in the limit, up to sign, $Y'_i$ is the direction of $S_{i}'^{-1}S_{i}Y_i$, and if $I=i$, so that $|\hat x_b|\ge|\hat x_i|$, then $Y'_b=Y_b$ for the other marked blocks.
+
+The limit of $S'_i$ is independent of the original variables and has the law of $S_i$. Let $u=S_iY_i\ne0$. In a marked block $\mathcal S_i$ consists of all symmetric matrices supported on the diagonal and on the pairs lying in a common positive set or pair. Indeed each $e_re_r^{\mathsf T}$ with $r$ in a centre set is there. It passes along positive pairs, since $v_+v_+^{\mathsf T}+v_-v_-^{\mathsf T}$ is $2\operatorname{diag}$ on the pair. Let $\mathsf L$ be the Laplacian of this connected graph. For $y$ with all coordinates nonzero and $y^{\mathsf T}u\ne0$ let $\mathsf M_t=R^{-1}(t\mathsf L+\operatorname{diag}(y_ru_r))R^{-1}$, $R=\operatorname{diag}(y)$. Then $\mathsf M_t\in\mathcal S_i$ and $\mathsf M_ty=u$. By the matrix-tree theorem the leading term of $\det(t\mathsf L+\operatorname{diag}(y_ru_r))$ is $t^{|i|-1}$ times the number of spanning trees times $y^{\mathsf T}u$, so $\mathsf M_t$ is invertible for large $t$. Since $S'_i$ has a positive density near $0$ on $\mathcal S_i$ and the direction of $S'^{-1}_iu$ does not change when $S'_i$ is scaled, this direction, given $u$, charges every open set of directions. The same witnesses show that no coordinate of $\operatorname{adj}(S'_i)u$ vanishes identically on $\mathcal S_i$. So $Y'_i$, and hence $Y_i$, which has the same law, a.s.\ has no zero coordinate.
+
+Now write $\mathsf W=\mathrm{const}+\sum_{b\text{ marked}}f_b(Y_b)$, where $f_b(y)=\sum_{A\subset b}\sum_kp_{A,k}\bigl(F_{|A|+k}(y_A,0^k)-k\bigr)$ is continuous on vectors without zero coordinates. We show $f_i$ is not constant there. Take hubs $r\ne s$ in a positive centre set of the block, choosing a set with some $p_{A,k}>0$ and $|A|+k\ge4$ if the block has one. Let $y_r=1$, $y_s=w>0$, and all other coordinates equal $\varepsilon$. As $\varepsilon\to0$ each term with $A$ containing at most one of $r,s$ tends to a limit which does not depend on $w$, and the others have $F_{|A|+k}(1,w,0,\dots)$. If there is a term of degree at least $4$, compare $w=1$ with the limit $w\to0$: the difference is $\sum p_{A,k}\bigl(F_{|A|+k}(1,1,0,..)-F_{|A|+k}(1,0,0,..)\bigr)$ over $A\ni r,s$, and it is negative by Proposition~\ref{prop:F}(i) and (iii). If all terms of the block have degree $3$, compare $w<1$ with $w=1$: by Proposition~\ref{prop:F}(i), (ii) the difference is positive.
+
+Suppose $\mathsf W=w_0$ a.s. The copy has the same law, so $\mathsf W'=w_0$ a.s. Choose $i$ with $\Prob(I=i)>0$. On $\{I=i\}$, $f_i(Y'_i)=w_0-\mathrm{const}-\sum_{b\ne i}f_b(Y_b)$ is determined by the original variables. But given these, $Y'_i$ charges every open set of directions, and $f_i$ is continuous and nonconstant. This is a contradiction.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:end}
+
+By Lemma~\ref{lem:sec}, $\E D=0$ and the law of $D$ is the mixture over sections; $(\omega-\E\omega)/\sqrt{\Var\omega}=D/\sqrt{\E D^2}$. Every subsequence has a further subsequence on which either $n=o(\ell)$ or $\ell\le C_0n$.
+
+\emph{Variance.} Propositions~\ref{prop:leaf} and~\ref{prop:limit} give $\E_{e_0}D^8\le C(n+\ell)^4$ in every section. So the fourth powers of $D/\sqrt{n+\ell}$ are uniformly integrable, and second and fourth moments converge to those of the limits. In the case of Proposition~\ref{prop:leaf} the limit of $\E_{e_0}D^2/\ell$ is positive. In the case of Proposition~\ref{prop:limit} it is $\E\mathsf W/(1+\lim\ell/n)$, and $\E\mathsf W>0$: if all $p_{A,k}=0$ then $\mathsf W=\nu_0+\kappa+1$, and otherwise $\mathsf W\ge0$ is not constant. Choosing the worst sections shows that $\E_{e_0}D^2\ge c(n+\ell)$ uniformly in $e_0$ for large graphs. Hence $\Var\omega$ is of order $n+\ell$.
+
+\emph{Sufficiency.} Assume \eqref{eq:crit} and take a subsequence as above. If $n=o(\ell)$, Proposition~\ref{prop:leaf} gives $D/s\to N(0,1)$ in every section, and $s^2=b+\mathsf V$ does not involve the section. If $\ell\le C_0n$, then $a=o(n)$, so all $p_{A,k}$ vanish and $\mathsf W=\nu_0+\kappa+1$ whatever the sections. In both cases there are numbers $s_n$, independent of $e_0$, with $D/s_n\to N(0,1)$ uniformly over sections, together with second moments. Averaging over sections gives \eqref{eq:gauss}.
+
+\emph{Necessity.} Let $a\ge\delta(n+\ell)$ along a subsequence. Then $\ell\le n/\delta$ and $a\ge\delta n$, so for any sections some $p_{A,k}$ is positive on a further subsequence (at most $\ell/K\le n/(\delta K)$ centres have more than $K$ branches), and $\mathsf W$ is not constant by Proposition~\ref{prop:nonconst}. So $\lim(\E_{e_0}D^4-3(\E_{e_0}D^2)^2)/n^2=3\Var\mathsf W>0$. Applying this to the worst sections, there is $c>0$ with $\E_{e_0}D^4\ge3(\E_{e_0}D^2)^2+cn^2$ for all $e_0$ and all large graphs. Averaging with the weights $L_{e_0}/|G|$ and using Jensen's inequality for the square,
+\[
+\E D^4\ge 3(\E D^2)^2+cn^2 .
+\]
+Since $\E D^2\le Cn$, this is the fourth moment bound of the theorem. As the fourth powers are uniformly integrable, \eqref{eq:gauss} fails along every subsequence. \qed
+
+\section{Open problems}
+
+Is there a criterion for graphs whose number $h$ of hubs tends to infinity? The present proof stops in Lemma~\ref{lem:sup}, whose constant grows with $h$, and in Section~\ref{sec:comp}, which takes limits of an $h\times h$ matrix.
+
+Does Theorem~\ref{thm:main} hold when a centre may be joined to a hub by several edges? The rank-one terms $uu^{\mathsf T}/C$ of Section~\ref{sec:mat} then involve sums of cosecants, and the proof stops at Proposition~\ref{prop:F}, which compares scores of centres with single edges.
+
+What happens with vertices of degree two, or with loops? Lemma~\ref{lem:gap} fails when both ports keep degree $1$, and loops carry eigenfunctions which are not generic, so Lemma~\ref{lem:sec} no longer describes the statistics.
+
+Find an explicit $\varepsilon$ in Theorem~\ref{thm:main} and a rate in \eqref{eq:gauss}. The fourth moment gap is obtained here by compactness, and Lemmas~\ref{lem:cond} and~\ref{lem:semi} give no rate.
+
+Does the Neumann surplus of random regular graphs satisfy \eqref{eq:gauss}, as the numerics of \cite{AB21} suggest? Such graphs have no bounded set of vertices which separates the others, so Proposition~\ref{prop:dec}, the first step of the proof, has no analogue for them.
+
+Does \eqref{eq:gauss} hold along every sequence of graphs of bounded degree with $\beta+\ell\to\infty$? The counterexamples here have hubs of unbounded degree. With bounded degrees and boundedly many hubs the number of sites stays bounded, so Theorem~\ref{thm:main} says nothing about this case.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Agents running OpenAI's Codex found the theorem and a first proof, and another Codex agent checked it. An agent running Anthropic's Claude (Claude Sonnet 5.6) reconstructed the argument from their records, gave new or shorter proofs of several steps, among them Lemmas~\ref{lem:sup}, \ref{lem:cauchy}, \ref{lem:cond} and~\ref{lem:semi}, and wrote the text. During the Codex work one integral identity used in the proof of Proposition~\ref{prop:F}(iii) was also checked with Wolfram; the proofs do not rely on that check or on any numerical computation. No proof assistant was used. The agents worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory. The conjecture disproved here is due to Alon and Band~\cite{AB21}, who also established the basic properties of the Neumann surplus; the description of the spectral statistics by the secular torus is due to Barra and Gaspard~\cite{BG00} and Alon, Band and Berkolaiko~\cite{ABB24}. For complete bipartite graphs the scheme of proof is that of~\cite{Shm26}, and the use of a stable limit at the hubs with Gaussian fluctuations at a random point goes back to Holden~\cite{Hol26}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AW15}
+M.~Aizenman and S.~Warzel,
+On the ubiquity of the Cauchy distribution in spectral problems,
+\emph{Probab.\ Theory Related Fields} \textbf{163} (2015), 61--87. arXiv:1312.7769.
+
+\bibitem{Alo20}
+L.~Alon,
+Quantum graphs -- generic eigenfunctions and their nodal count and Neumann count statistics,
+thesis, 2020. arXiv:2010.03004.
+
+\bibitem{Alo24}
+L.~Alon,
+Generic Laplacian eigenfunctions on metric graphs,
+\emph{J.\ Anal.\ Math.} \textbf{152} (2024), 729--775. arXiv:2203.16111.
+
+\bibitem{AB21}
+L.~Alon and R.~Band,
+Neumann domains on quantum graphs,
+\emph{Ann.\ Henri Poincar\'e} \textbf{22} (2021), 3391--3454. arXiv:1911.12435.
+
+\bibitem{ABB24}
+L.~Alon, R.~Band and G.~Berkolaiko,
+Universality of nodal count distribution in large metric graphs,
+\emph{Exp.\ Math.} \textbf{33} (2024), 301--335. arXiv:2106.06096.
+
+\bibitem{BG00}
+F.~Barra and P.~Gaspard,
+On the level spacing distribution in quantum graphs,
+\emph{J.\ Statist.\ Phys.} \textbf{101} (2000), 283--319. arXiv:quant-ph/0011099.
+
+\bibitem{BPR06}
+S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, Berlin, 2006.
+
+\bibitem{BK13}
+G.~Berkolaiko and P.~Kuchment,
+\emph{Introduction to Quantum Graphs},
+Mathematical Surveys and Monographs \textbf{186}, American Mathematical Society, Providence, 2013.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{Fri91}
+L.~Friedlander,
+Some inequalities between Dirichlet and Neumann eigenvalues,
+\emph{Arch.\ Rational Mech.\ Anal.} \textbf{116} (1991), 153--160.
+
+\bibitem{Hol26}
+S.~Holden,
+A non-Gaussian limit for nodal surplus, version 0.3, 2026,
+problem 114 of the repository \texttt{MColbrook/AIM},
+\url{https://github.com/MColbrook/AIM}.
+
+\bibitem{LT91}
+M.~Ledoux and M.~Talagrand,
+\emph{Probability in Banach Spaces},
+Springer, Berlin, 1991.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math research brain}, public description of the method, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{Rud69}
+W.~Rudin,
+\emph{Function Theory in Polydiscs},
+W.~A.~Benjamin, New York, 1969.
+
+\bibitem{Shm26}
+Y.~Shmalo,
+A non-Gaussian nodal surplus on complete bipartite quantum graphs,
+preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25652300};
+source at \url{https://github.com/yspennstate/nodal-surplus-hub-stars}.
+
+\bibitem{vdVW96}
+A.~W.~van der Vaart and J.~A.~Wellner,
+\emph{Weak Convergence and Empirical Processes},
+Springer, New York, 1996.
+
+\end{thebibliography}
+
+\end{document}
